@@ -1,6 +1,8 @@
 import React, { createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
 
+import { IconSvg } from './IconSvg';
+
 /** What an item of a menu can ask of the menu that holds it: to close (a split button gives it, as it owns its state). */
 export const PopupMenuContext = createContext<{ close: () => void }>({ close: () => undefined });
 
@@ -30,16 +32,23 @@ interface PopupMenuItemProps {
     external?: boolean;
     onClick?: () => void;
     disabled?: boolean;
+    /** An icon of the admin's set, before the label */
+    icon?: string;
 }
 
 /** An action of a popup menu: choosing it closes the menu. */
-export function PopupMenuItem({ children, href, external = false, onClick, disabled }: PopupMenuItemProps): React.ReactElement {
+export function PopupMenuItem({ children, href, external = false, onClick, disabled, icon }: PopupMenuItemProps): React.ReactElement {
     const { close } = useContext(PopupMenuContext);
     const choose = (): void => {
         onClick?.();
         close();
     };
-    const content = <span className="ibexa-btn__label">{children}</span>;
+    const content = (
+        <>
+            {icon !== undefined ? <IconSvg name={icon} size="small" className="masilia-kit-popup-menu__icon" /> : null}
+            <span className="ibexa-btn__label">{children}</span>
+        </>
+    );
     const className = 'ibexa-popup-menu__item-content ibexa-multilevel-popup-menu__item-content';
 
     return (
