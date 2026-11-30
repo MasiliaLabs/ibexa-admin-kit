@@ -4,6 +4,11 @@ All notable changes to `masilia/ibexa-admin-kit` are documented here. The format
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-11-30
+
+### Fixed
+- `DateTimeField`: the button of the calendar works after the field was mounted again (a dialog opened again): the listeners of the first picker no longer call a destroyed calendar ("Cannot read properties of undefined (reading 'disabled')").
+
 ## [0.2.1] - 2026-11-30
 
 ### Fixed
@@ -89,7 +94,8 @@ First release: the React components of the Masilia admin pages in the design of 
 - Helpers: `http`, `i18n`, `notify`, `udw`, `adapters`, `useDebounced`.
 - The bundle that registers the `@masilia-admin-kit` alias in Ibexa's Encore configuration.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.1...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.2...HEAD
+[0.2.2]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.1...0.2.2
 [0.2.1]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.0...0.2.1
 [0.2.0]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.1.6...0.2.0
 [0.1.6]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.1.5...0.1.6

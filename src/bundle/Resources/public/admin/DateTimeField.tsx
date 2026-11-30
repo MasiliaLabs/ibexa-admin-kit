@@ -60,6 +60,11 @@ export function DateTimeField({ label, value, onChange, labels, placeholder, hin
         return () => {
             instance.flatpickrInstance.destroy();
             picker.current = null;
+            // The admin's picker binds anonymous listeners on the buttons and the input, which stay on the page when the effect runs again
+            // (a second picker is made on the same elements): the old ones would call a destroyed flatpickr ("reading 'disabled'" on a click
+            // on the calendar). What they call is replaced by something that does nothing.
+            const inert = { open: () => undefined, clear: () => undefined, setDate: () => undefined, destroy: () => undefined, selectedDates: [], config: {} };
+            (instance as unknown as { flatpickrInstance: unknown }).flatpickrInstance = inert;
             // The admin's picker keeps itself on its element and refuses a second one there ("Instance for this DOM element already exists"):
             // React mounts an effect again (a dialog shown again, development double mount), so the element is let go of.
             for (const element of [root, ...Array.from(root.querySelectorAll<HTMLElement>('.ibexa-date-time-picker'))]) {
