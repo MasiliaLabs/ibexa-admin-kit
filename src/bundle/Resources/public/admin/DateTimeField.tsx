@@ -55,10 +55,16 @@ export function DateTimeField({ label, value, onChange, labels, placeholder, hin
         const instance = new Picker({ container: container.current, onChange: (timestamps) => latest.current(typeof timestamps[0] === 'number' ? timestamps[0] : null) });
         instance.init();
         picker.current = instance;
+        const root = container.current;
 
         return () => {
             instance.flatpickrInstance.destroy();
             picker.current = null;
+            // The admin's picker keeps itself on its element and refuses a second one there ("Instance for this DOM element already exists"):
+            // React mounts an effect again (a dialog shown again, development double mount), so the element is let go of.
+            for (const element of [root, ...Array.from(root.querySelectorAll<HTMLElement>('.ibexa-date-time-picker'))]) {
+                delete (element as { ibexaInstance?: unknown }).ibexaInstance;
+            }
         };
     }, [native]);
 
