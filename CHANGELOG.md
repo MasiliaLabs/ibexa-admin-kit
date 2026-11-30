@@ -4,6 +4,9 @@ All notable changes to `masilia/ibexa-admin-kit` are documented here. The format
 
 ## [Unreleased]
 
+### Fixed
+- `DateTimeField` no longer crashes the page when it is mounted a second time (a dialog opened again): it lets go of the admin's picker instance on its element when it unmounts ("Instance for this DOM element already exists").
+
 ## [0.2.0] - 2026-11-26
 
 ### Added
