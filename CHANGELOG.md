@@ -4,6 +4,14 @@ All notable changes to `masilia/ibexa-admin-kit` are documented here. The format
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-11-30
+
+### Added
+- `PopupMenuItem` takes `icon`: an icon of the admin's set before the label.
+
+### Fixed
+- `MoreMenu`: the menu is no longer cut off by the scrolling table that holds the row: it is fixed to the page under the dots (and closes when the page scrolls).  It opens above the dots when there is no room below.
+
 ## [0.2.3] - 2026-11-30
 
 ### Added
@@ -100,7 +108,8 @@ First release: the React components of the Masilia admin pages in the design of 
 - Helpers: `http`, `i18n`, `notify`, `udw`, `adapters`, `useDebounced`.
 - The bundle that registers the `@masilia-admin-kit` alias in Ibexa's Encore configuration.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.3...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.4...HEAD
+[0.2.4]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.3...0.2.4
 [0.2.3]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.2...0.2.3
 [0.2.2]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.1...0.2.2
 [0.2.1]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.0...0.2.1

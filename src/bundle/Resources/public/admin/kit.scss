@@ -551,14 +551,19 @@ $header-height: calculateRem(73px);
     display: inline-block;
 }
 
-// The menu of "more" opens under the three dots and ends at their end edge, over the table (a row near the bottom does not push the page)
-.masilia-kit-more > .ibexa-popup-menu {
-    top: calc(100% + #{calculateRem(4px)});
-    right: auto;
-    inset-inline-end: 0;
-    inset-inline-start: auto;
+// The menu of "more" is drawn in the body of the page (MoreMenu places it under the dots): it must not be cut off by a table or covered by a row
+.masilia-kit-popup-menu__icon {
+    flex: none;
+    margin-inline-end: calculateRem(8px);
+}
+
+.ibexa-popup-menu__item-content:has(> .masilia-kit-popup-menu__icon) {
+    display: flex;
+    align-items: center;
+}
+
+.masilia-kit-more__menu > .ibexa-popup-menu {
     min-width: calculateRem(200px);
-    z-index: 5;
 }
 
 // ----- A window that floats over the page next to what it edits (Popover): the page places it, the kit draws it
