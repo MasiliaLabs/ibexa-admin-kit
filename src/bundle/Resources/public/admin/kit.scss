@@ -546,6 +546,21 @@ $header-height: calculateRem(73px);
     min-width: calculateRem(200px);
 }
 
+.masilia-kit-more {
+    position: relative;
+    display: inline-block;
+}
+
+// The menu of "more" opens under the three dots and ends at their end edge, over the table (a row near the bottom does not push the page)
+.masilia-kit-more > .ibexa-popup-menu {
+    top: calc(100% + #{calculateRem(4px)});
+    right: auto;
+    inset-inline-end: 0;
+    inset-inline-start: auto;
+    min-width: calculateRem(200px);
+    z-index: 5;
+}
+
 // ----- A window that floats over the page next to what it edits (Popover): the page places it, the kit draws it
 .masilia-kit-popover {
     position: absolute;
