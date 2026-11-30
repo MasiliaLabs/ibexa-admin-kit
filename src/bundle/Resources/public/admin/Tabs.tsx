@@ -1,4 +1,4 @@
-import React, { useId, useRef } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { tabAfterKey } from './tabsNav';
@@ -14,14 +14,20 @@ interface TabsProps {
     active: string;
     onChange: (id: string) => void;
     label: string;
+    /** Keep a panel mounted (hidden) once it has been shown, so that what it loaded and what the person typed survive a change of tab. By default only the active panel exists. */
+    keepMounted?: boolean;
 }
 
 /**
  * The admin's tabs: the rounded tab with its corner, and the panel of the active one below. The tabs and the panel are one block: the panel
  * overlaps the bottom border of the tab by a pixel, so a page that lays its content out with a gap (a flex column) must not put the gap between them.
  */
-export function Tabs({ tabs, active, onChange, label }: TabsProps): React.ReactElement {
+export function Tabs({ tabs, active, onChange, label, keepMounted = false }: TabsProps): React.ReactElement {
     const group = useId();
+    const [shown, setShown] = useState<ReadonlySet<string>>(() => new Set([active]));
+    if (!shown.has(active)) {
+        setShown(new Set([...shown, active]));
+    }
     const refs = useRef(new Map<string, HTMLAnchorElement>());
     const ids = tabs.map((tab) => tab.id);
 
@@ -77,7 +83,7 @@ export function Tabs({ tabs, active, onChange, label }: TabsProps): React.ReactE
                         aria-labelledby={`${group}-tab-${tab.id}`}
                         hidden={tab.id !== active}
                     >
-                        {tab.id === active ? tab.content : null}
+                        {tab.id === active || (keepMounted && shown.has(tab.id)) ? tab.content : null}
                     </div>
                 ))}
             </div>

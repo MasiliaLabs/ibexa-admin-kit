@@ -4,6 +4,12 @@ All notable changes to `masilia/ibexa-admin-kit` are documented here. The format
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-11-30
+
+### Added
+- `MoreMenu`: the three dots of the admin's tables and the popup menu under them (`PopupMenuItem`s), for the secondary actions of a row.
+- `Tabs` takes `keepMounted`: a panel that was shown stays mounted (hidden) when the person changes tab, so its data is not loaded again and what was typed in it stays. Off by default.
+
 ## [0.2.2] - 2026-11-30
 
 ### Fixed
@@ -94,7 +100,8 @@ First release: the React components of the Masilia admin pages in the design of 
 - Helpers: `http`, `i18n`, `notify`, `udw`, `adapters`, `useDebounced`.
 - The bundle that registers the `@masilia-admin-kit` alias in Ibexa's Encore configuration.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.2...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.3...HEAD
+[0.2.3]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.2...0.2.3
 [0.2.2]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.1...0.2.2
 [0.2.1]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.0...0.2.1
 [0.2.0]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.1.6...0.2.0
