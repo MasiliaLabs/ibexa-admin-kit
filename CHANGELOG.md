@@ -4,6 +4,8 @@ All notable changes to `masilia/ibexa-admin-kit` are documented here. The format
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-11-30
+
 ### Fixed
 - `DateTimeField` no longer crashes the page when it is mounted a second time (a dialog opened again): it lets go of the admin's picker instance on its element when it unmounts ("Instance for this DOM element already exists").
 
@@ -87,7 +89,8 @@ First release: the React components of the Masilia admin pages in the design of 
 - Helpers: `http`, `i18n`, `notify`, `udw`, `adapters`, `useDebounced`.
 - The bundle that registers the `@masilia-admin-kit` alias in Ibexa's Encore configuration.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.0...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.1...HEAD
+[0.2.1]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.0...0.2.1
 [0.2.0]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.1.6...0.2.0
 [0.1.6]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.1.5...0.1.6
 [0.1.5]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.1.4...0.1.5
