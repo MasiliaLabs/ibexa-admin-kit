@@ -2,13 +2,16 @@
   "_comment": "The public API of the kit: the modules a project may import as @masilia-admin-kit/<module>, and the names each exports. A name that is not here is not promised. Changing a list is a change of the API (a new name: minor; removing or renaming one: major). `bridge` modules follow the Ibexa design system and are used through the kit's components; `internal` ones are the parts of the components and may change in any release. admin/public-api.test.ts keeps this file and the sources in step.",
   "public": {
     "AdminProviders": [
-      "AdminProviders"
+      "AdminProviders",
+      "AdminProvidersProps"
     ],
     "Alert": [
-      "Alert"
+      "Alert",
+      "AlertProps"
     ],
     "AnchorNavigation": [
       "AnchorNavigation",
+      "AnchorNavigationProps",
       "AnchorSection",
       "AnchorSectionDef"
     ],
@@ -18,60 +21,80 @@
     "Checkbox": [
       "CheckboxChoice",
       "CheckboxField",
-      "CheckboxGroup"
+      "CheckboxFieldProps",
+      "CheckboxGroup",
+      "CheckboxGroupProps"
     ],
     "ColorField": [
-      "ColorField"
+      "ColorField",
+      "ColorFieldLabels",
+      "ColorFieldProps"
     ],
     "ConfirmDialog": [
-      "ConfirmDialog"
+      "ConfirmDialog",
+      "ConfirmDialogProps"
     ],
     "ContextMenu": [
       "ContextButton",
+      "ContextButtonProps",
       "ContextSlot"
     ],
     "DateTimeField": [
-      "DateTimeField"
+      "DateTimeField",
+      "DateTimeFieldProps"
     ],
     "Details": [
       "Details",
-      "DetailsItem"
+      "DetailsItem",
+      "DetailsProps"
     ],
     "Dialog": [
-      "Dialog"
+      "Dialog",
+      "DialogProps"
     ],
     "Dropdown": [
       "DropdownField",
-      "MultiDropdownField"
+      "DropdownFieldProps",
+      "MultiDropdownField",
+      "MultiDropdownFieldProps"
     ],
     "ExternalLink": [
       "ExternalLink"
     ],
     "Field": [
       "FieldFrame",
+      "FieldFrameProps",
       "InlineInput",
+      "InlineInputProps",
       "TextAreaField",
+      "TextAreaFieldProps",
       "TextField",
+      "TextFieldProps",
       "describedBy"
     ],
     "FilterCard": [
       "FilterButton",
+      "FilterButtonProps",
       "FilterCard",
-      "FilterSelect"
+      "FilterCardProps",
+      "FilterSelect",
+      "FilterSelectProps"
     ],
     "FormError": [
       "FormError",
       "FormErrorRow"
     ],
     "IconButton": [
-      "IconButton"
+      "IconButton",
+      "IconButtonProps"
     ],
     "IconSvg": [
       "IconSize",
       "IconSvg"
     ],
     "InfoTip": [
-      "InfoTip"
+      "InfoTip",
+      "InfoTipProps"
     ],
     "Layout": [
       "FormStack",
@@ -81,47 +104,60 @@
       "ToolbarEnd"
     ],
     "LinkButton": [
-      "LinkButton"
+      "LinkButton",
+      "LinkButtonProps"
     ],
     "MoreMenu": [
-      "MoreMenu"
+      "MoreMenu",
+      "MoreMenuProps"
     ],
     "Notice": [
-      "Notice"
+      "Notice",
+      "NoticeProps"
     ],
     "OrderedChoice": [
-      "OrderedChoice"
+      "OrderedChoice",
+      "OrderedChoiceProps"
     ],
     "Pagination": [
-      "Pagination"
+      "Pagination",
+      "PaginationProps"
     ],
     "Popover": [
-      "Popover"
+      "Popover",
+      "PopoverProps"
     ],
     "PopupMenu": [
       "PopupMenu",
       "PopupMenuContext",
-      "PopupMenuItem"
+      "PopupMenuItem",
+      "PopupMenuItemProps",
+      "PopupMenuProps"
     ],
     "RadioGroup": [
       "RadioGroupField",
+      "RadioGroupFieldProps",
       "RadioOption"
     ],
     "SearchInput": [
-      "SearchInput"
+      "SearchInput",
+      "SearchInputProps"
     ],
     "Section": [
-      "Section"
+      "Section",
+      "SectionProps"
     ],
     "Segmented": [
       "SegmentedField",
+      "SegmentedFieldProps",
       "SegmentedOption"
     ],
     "Spinner": [
       "Spinner"
     ],
     "SplitButton": [
-      "SplitButton"
+      "SplitButton",
+      "SplitButtonProps"
     ],
     "StatTile": [
       "StatTile"
@@ -132,23 +168,29 @@
     "Table": [
       "Column",
       "DataTable",
+      "DataTableProps",
       "TableHeader",
+      "TableHeaderProps",
       "TableSelection",
       "TableSort"
     ],
     "Tabs": [
       "TabItem",
-      "Tabs"
+      "Tabs",
+      "TabsProps"
     ],
     "TaggifyField": [
-      "TaggifyField"
+      "TaggifyField",
+      "TaggifyFieldProps"
     ],
     "Toggle": [
-      "ToggleField"
+      "ToggleField",
+      "ToggleFieldProps"
     ],
     "UdwPicker": [
       "PickedView",
-      "UdwPicker"
+      "UdwPicker",
+      "UdwPickerProps"
     ],
     "adapters": [
       "DropdownItem",
@@ -167,6 +209,7 @@
       "route"
     ],
     "buttons": [
+      "ButtonClassOptions",
       "ButtonSize",
       "ButtonVariant",
       "buttonClassName"
@@ -189,6 +232,7 @@
       "warningFor"
     ],
     "i18n": [
+      "AdminTranslator",
       "Translate",
       "createTranslator"
     ],

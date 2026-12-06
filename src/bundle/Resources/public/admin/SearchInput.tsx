@@ -3,7 +3,7 @@ import React, { useId } from 'react';
 import { IconSvg } from './IconSvg';
 import { buttonClassName } from './buttons';
 
-interface SearchInputProps {
+export interface SearchInputProps {
     value: string;
     onChange: (value: string) => void;
     placeholder: string;

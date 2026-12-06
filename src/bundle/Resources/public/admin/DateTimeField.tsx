@@ -20,7 +20,7 @@ interface IbexaGlobals {
 }
 const admin = (): IbexaGlobals | undefined => (window as unknown as { ibexa?: IbexaGlobals }).ibexa;
 
-interface DateTimeFieldProps {
+export interface DateTimeFieldProps {
     label: string;
     /** The moment, in seconds since 1970 (what a server keeps); null for none */
     value: number | null;

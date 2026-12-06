@@ -5,7 +5,7 @@ import type { Translate } from './i18n';
 import { iconPath } from './icons';
 import { AssetsProvider, TranslatorProvider } from './ids';
 
-interface AdminProvidersProps {
+export interface AdminProvidersProps {
     /** The translator of the page: the texts the components of the design system show (their labels, "no results") come from it */
     t: Translate;
     /** A class on the element that holds the page, for the styles that hang on it (none: no extra element) */

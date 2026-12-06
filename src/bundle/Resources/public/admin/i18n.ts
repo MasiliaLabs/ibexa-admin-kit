@@ -3,7 +3,7 @@
  * English default written next to the key otherwise. A key the translator does not know comes back as itself: that is "no
  * translation", and the default is used.
  */
-interface AdminTranslator {
+export interface AdminTranslator {
     trans: (id: string, parameters?: Record<string, string | number>, domain?: string) => string;
 }
 

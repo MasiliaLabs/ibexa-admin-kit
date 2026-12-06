@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import { Accordion } from './ids';
 
-interface SectionProps {
+export interface SectionProps {
     title: ReactNode;
     open: boolean;
     children: ReactNode;

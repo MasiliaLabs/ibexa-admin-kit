@@ -39,7 +39,7 @@ export interface TableSort {
     onChange: (state: SortState | null) => void;
 }
 
-interface TableHeaderProps {
+export interface TableHeaderProps {
     /** The title: a text, or what a title can hold (the name of a page and its status) */
     headline: ReactNode;
     /** The count shown in the headline in brackets: "Links (124)" */
@@ -68,7 +68,7 @@ export function TableHeader({ headline, count, tags, actions, notice, plain }: T
     );
 }
 
-interface DataTableProps<T> {
+export interface DataTableProps<T> {
     columns: Column<T>[];
     rows: readonly T[];
     rowKey: (row: T) => string;

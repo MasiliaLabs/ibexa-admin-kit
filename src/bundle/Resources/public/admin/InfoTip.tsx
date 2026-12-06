@@ -2,7 +2,7 @@ import React from 'react';
 
 import { IconSvg } from './IconSvg';
 
-interface InfoTipProps {
+export interface InfoTipProps {
     /** The explanation: the tooltip, and the accessible name of the icon */
     text: string;
     /** `false` inside a control (a section header is a button: a control cannot hold another): hover only, the text is part of the name of that control */

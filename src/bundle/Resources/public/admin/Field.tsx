@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import { FormErrorRow } from './FormError';
 
-interface FieldFrameProps {
+export interface FieldFrameProps {
     id: string;
     label: string;
     required?: boolean;
@@ -51,7 +51,7 @@ export function describedBy(id: string, hint?: string, error?: string): string |
     return ids.length > 0 ? ids.join(' ') : undefined;
 }
 
-interface TextFieldProps {
+export interface TextFieldProps {
     label: string;
     value: string;
     onChange: (value: string) => void;
@@ -103,7 +103,7 @@ export function TextField({ label, value, onChange, type = 'text', required, hin
     );
 }
 
-interface TextAreaFieldProps {
+export interface TextAreaFieldProps {
     label: string;
     value: string;
     onChange: (value: string) => void;
@@ -141,7 +141,7 @@ export function TextAreaField({ label, value, onChange, required, hint, error, p
     );
 }
 
-interface InlineInputProps {
+export interface InlineInputProps {
     value: string;
     onChange: (value: string) => void;
     /** What the field is, for assistive technology: it has no label of its own, a placeholder says what to type */

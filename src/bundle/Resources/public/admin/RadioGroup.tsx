@@ -8,7 +8,7 @@ export interface RadioOption {
     label: string;
 }
 
-interface RadioGroupFieldProps {
+export interface RadioGroupFieldProps {
     label: string;
     value: string;
     options: RadioOption[];

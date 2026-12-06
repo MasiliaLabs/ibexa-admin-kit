@@ -6,7 +6,7 @@ import { buttonClassName } from './buttons';
 import { IconSvg } from './IconSvg';
 import { PopupMenu, PopupMenuContext } from './PopupMenu';
 
-interface MoreMenuProps {
+export interface MoreMenuProps {
     /** What the three dots are for: their name and the name of the list they open */
     label: string;
     /** The actions: `PopupMenuItem`s */

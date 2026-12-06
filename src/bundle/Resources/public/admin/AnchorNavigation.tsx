@@ -9,7 +9,7 @@ export interface AnchorSectionDef {
     label: string;
 }
 
-interface AnchorNavigationProps {
+export interface AnchorNavigationProps {
     /** The sections, in the order of the page: the menu has one entry for each (with fewer than two there is no menu) */
     sections: AnchorSectionDef[];
     /** The `AnchorSection`s */

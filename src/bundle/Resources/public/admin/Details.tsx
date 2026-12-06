@@ -16,7 +16,7 @@ export interface DetailsItem {
     className?: string;
 }
 
-interface DetailsProps {
+export interface DetailsProps {
     items: DetailsItem[];
     headline?: ReactNode;
     /** Buttons at the end of the headline */

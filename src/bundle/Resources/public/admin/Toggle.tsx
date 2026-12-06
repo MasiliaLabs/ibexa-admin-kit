@@ -3,7 +3,7 @@ import React, { useId } from 'react';
 import { FieldFrame } from './Field';
 import { ToggleButtonInput } from './ids';
 
-interface ToggleFieldProps {
+export interface ToggleFieldProps {
     label: string;
     checked: boolean;
     /** Gets the new state */

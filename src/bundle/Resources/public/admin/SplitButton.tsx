@@ -6,7 +6,7 @@ import { IconSvg } from './IconSvg';
 import { PopupMenu, PopupMenuContext } from './PopupMenu';
 import { useDismissable } from './useDismissable';
 
-interface SplitButtonProps {
+export interface SplitButtonProps {
     /** What the main button says */
     label: ReactNode;
     /** What the main button does */

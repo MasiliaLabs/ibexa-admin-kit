@@ -9,7 +9,7 @@ export interface TabItem {
     content: ReactNode;
 }
 
-interface TabsProps {
+export interface TabsProps {
     tabs: TabItem[];
     active: string;
     onChange: (id: string) => void;

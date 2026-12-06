@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { Dialog } from './Dialog';
 import { Button } from './ids';
 
-interface ConfirmDialogProps {
+export interface ConfirmDialogProps {
     title: string;
     /** What the action does, in a sentence or a few lines */
     children: ReactNode;

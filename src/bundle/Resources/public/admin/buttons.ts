@@ -3,7 +3,7 @@
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'ghost' | 'dark' | 'filled-info';
 export type ButtonSize = 'medium' | 'small';
 
-interface ButtonClassOptions {
+export interface ButtonClassOptions {
     size?: ButtonSize;
     /** An icon and no text */
     noText?: boolean;

@@ -5,7 +5,7 @@ import { buttonClassName } from './buttons';
 import { FieldFrame } from './Field';
 import { Notice } from './Notice';
 
-interface ColorFieldLabels {
+export interface ColorFieldLabels {
     /** The name of the picker of the browser */
     pick: string;
     /** Said when the text typed is not a colour */
@@ -16,7 +16,7 @@ interface ColorFieldLabels {
     swatches: string;
 }
 
-interface ColorFieldProps {
+export interface ColorFieldProps {
     label: string;
     /** #RRGGBB, or empty for the colour the page takes by default */
     value: string;

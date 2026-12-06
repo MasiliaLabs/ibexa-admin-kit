@@ -5,7 +5,7 @@ import { FieldFrame, describedBy } from './Field';
 import { IconSvg } from './IconSvg';
 import { addTags, DEFAULT_ACCEPT_KEYS, isAcceptKey, matchesPattern, removeTag, splitTags } from './taggify';
 
-interface TaggifyFieldProps {
+export interface TaggifyFieldProps {
     label: string;
     tags: string[];
     onChange: (tags: string[]) => void;

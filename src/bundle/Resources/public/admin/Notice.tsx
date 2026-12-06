@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import { IconSvg } from './IconSvg';
 
-interface NoticeProps {
+export interface NoticeProps {
     children: ReactNode;
     /** An icon of the admin's sprite; the information icon by default */
     icon?: string;

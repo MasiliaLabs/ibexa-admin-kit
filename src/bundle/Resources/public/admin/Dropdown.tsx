@@ -5,7 +5,7 @@ import type { Option } from './adapters';
 import { FieldFrame } from './Field';
 import { DropdownMultiInput, DropdownSingleInput } from './ids';
 
-interface DropdownFieldProps {
+export interface DropdownFieldProps {
     label: string;
     value: string;
     options: Option[];
@@ -40,7 +40,7 @@ export function DropdownField({ label, value, options, onChange, emptyLabel, pla
     );
 }
 
-interface MultiDropdownFieldProps {
+export interface MultiDropdownFieldProps {
     label: string;
     values: string[];
     options: Option[];

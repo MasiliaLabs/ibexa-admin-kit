@@ -2,7 +2,7 @@ import React, { useId } from 'react';
 
 import { FieldFrame, describedBy } from './Field';
 
-interface CheckboxFieldProps {
+export interface CheckboxFieldProps {
     label: string;
     checked: boolean;
     onChange: (checked: boolean) => void;
@@ -40,7 +40,7 @@ export interface CheckboxChoice {
     note?: string;
 }
 
-interface CheckboxGroupProps {
+export interface CheckboxGroupProps {
     label: string;
     choices: CheckboxChoice[];
     selected: string[];

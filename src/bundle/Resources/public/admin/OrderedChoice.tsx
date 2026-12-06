@@ -5,7 +5,7 @@ import { DropdownField } from './Dropdown';
 import { FieldFrame } from './Field';
 import { Button, Chip, Tag } from './ids';
 
-interface OrderedChoiceProps {
+export interface OrderedChoiceProps {
     label: string;
     /** Every value that can be chosen */
     options: Option[];

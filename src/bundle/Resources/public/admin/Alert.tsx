@@ -6,7 +6,7 @@ import { alertClassName, alertIcon, alertRole } from './alerts';
 import type { AlertSize, AlertType } from './alerts';
 import { IconSvg } from './IconSvg';
 
-interface AlertProps {
+export interface AlertProps {
     type: AlertType;
     size?: AlertSize;
     /** The message: the main line of the alert */

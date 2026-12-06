@@ -6,7 +6,7 @@ import { GAP, pageButtons, pageCount, viewingCount } from './pages';
 // The admin's own computation of the pages to show ("1 … 5 6 7 … 10"): reused, not copied.
 const computePages = (paginationHelper as unknown as { computePages: (params: { proximity: number; activePageIndex: number; pagesCount: number; separator: string }) => Array<number | string> }).computePages;
 
-interface PaginationProps {
+export interface PaginationProps {
     totalCount: number;
     itemsPerPage: number;
     /** The page shown, from 0 */

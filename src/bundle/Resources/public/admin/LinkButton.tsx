@@ -5,7 +5,7 @@ import { buttonClassName } from './buttons';
 import type { ButtonSize, ButtonVariant } from './buttons';
 import { IconSvg } from './IconSvg';
 
-interface LinkButtonProps {
+export interface LinkButtonProps {
     href: string;
     children: ReactNode;
     variant?: ButtonVariant;

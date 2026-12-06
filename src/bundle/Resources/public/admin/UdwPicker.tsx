@@ -13,7 +13,7 @@ export interface PickedView {
     path: string[];
 }
 
-interface UdwPickerProps {
+export interface UdwPickerProps {
     label: string;
     /** The configuration of the page for the widget (ibexa_udw_config) */
     config: Record<string, unknown>;

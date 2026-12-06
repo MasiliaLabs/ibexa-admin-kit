@@ -13,7 +13,7 @@ function browserOpen(): boolean {
     return document.querySelector('#react-udw .m-ud') !== null;
 }
 
-interface DialogProps {
+export interface DialogProps {
     title: string;
     /** `panel` slides in from the right (forms); `center` is a small confirmation. */
     variant: 'panel' | 'center';

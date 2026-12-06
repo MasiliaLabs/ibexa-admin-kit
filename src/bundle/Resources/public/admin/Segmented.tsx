@@ -9,7 +9,7 @@ export interface SegmentedOption<T extends string> {
     title?: string;
 }
 
-interface SegmentedFieldProps<T extends string> {
+export interface SegmentedFieldProps<T extends string> {
     label: string;
     value: T;
     options: SegmentedOption<T>[];

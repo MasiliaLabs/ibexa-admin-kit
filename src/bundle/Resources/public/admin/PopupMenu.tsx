@@ -6,7 +6,7 @@ import { IconSvg } from './IconSvg';
 /** What an item of a menu can ask of the menu that holds it: to close (a split button gives it, as it owns its state). */
 export const PopupMenuContext = createContext<{ close: () => void }>({ close: () => undefined });
 
-interface PopupMenuProps {
+export interface PopupMenuProps {
     id?: string;
     /** What the list is for, for assistive technology */
     label: string;
@@ -24,7 +24,7 @@ export function PopupMenu({ id, label, children }: PopupMenuProps): React.ReactE
     );
 }
 
-interface PopupMenuItemProps {
+export interface PopupMenuItemProps {
     children: ReactNode;
     /** A link; without it the item is a button */
     href?: string;

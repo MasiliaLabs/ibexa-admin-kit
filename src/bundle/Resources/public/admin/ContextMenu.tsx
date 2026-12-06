@@ -18,7 +18,7 @@ export function ContextSlot({ name, children }: { name: string; children: ReactN
     return target === null ? <>{children}</> : createPortal(children, target);
 }
 
-interface ContextButtonProps {
+export interface ContextButtonProps {
     children: ReactNode;
     onClick: () => void;
     variant?: ButtonVariant;

@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from 'react';
 
 import { IconButton } from './IconButton';
 
-interface PopoverProps {
+export interface PopoverProps {
     /** What the window is, for assistive technology (and its title when it has a header) */
     label: string;
     onClose: () => void;

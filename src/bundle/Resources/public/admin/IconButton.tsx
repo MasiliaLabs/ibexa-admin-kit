@@ -3,7 +3,7 @@ import React from 'react';
 import { buttonClassName } from './buttons';
 import { IconSvg } from './IconSvg';
 
-interface IconButtonProps {
+export interface IconButtonProps {
     icon: string;
     /** What the button does: its tooltip and its name for assistive technology */
     label: string;

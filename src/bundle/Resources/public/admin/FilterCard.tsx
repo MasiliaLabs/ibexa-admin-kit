@@ -5,7 +5,7 @@ import type { Option } from './adapters';
 import { buttonClassName } from './buttons';
 import { DropdownField } from './Dropdown';
 
-interface FilterCardProps {
+export interface FilterCardProps {
     /** The search field: it has the zone on the left, closed by a rule */
     search?: ReactNode;
     /** The filters (`FilterSelect`…), side by side */
@@ -29,7 +29,7 @@ export function FilterCard({ search, children, actions }: FilterCardProps): Reac
     );
 }
 
-interface FilterSelectProps {
+export interface FilterSelectProps {
     label: string;
     value: string;
     options: Option[];
@@ -48,7 +48,7 @@ export function FilterSelect({ label, value, options, emptyLabel, onChange, disa
     );
 }
 
-interface FilterButtonProps {
+export interface FilterButtonProps {
     children: ReactNode;
     onClick?: () => void;
     /** `submit` is the bar's main action ("Apply", "Save", "Add"); `clear` takes the filters back (it is a ghost button in the admin) */
