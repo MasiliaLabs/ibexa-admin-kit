@@ -11,6 +11,6 @@
         "isolatedModules": true,
         "types": []
     },
-    "include": ["*.ts", "*.tsx", "types/*.d.ts", "shims/*.d.ts"],
-    "exclude": ["*.test.ts", "test-hooks"]
+    "include": ["**/*.ts", "**/*.tsx"],
+    "exclude": ["**/*.test.ts", "test-hooks", "node_modules"]
 }
