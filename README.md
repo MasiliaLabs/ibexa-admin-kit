@@ -80,7 +80,7 @@ Then `composer require masilia/ibexa-admin-kit` enables the bundle. What is left
 
 ### The public API
 
-The modules you may import (`@masilia-admin-kit/<module>`) and the names each exports are listed in [`public-api.json`](src/bundle/Resources/public/admin/public-api.json), and only those follow [Semantic Versioning](https://semver.org/). Do not import another file of the kit: the `internal` modules are the parts of the components (their logic, tested apart) and change without notice. `ids` is a bridge to the Ibexa design system: use the components of the kit rather than its types, which follow Ibexa.
+The modules you may import (`@masilia-admin-kit/<module>`) and the names each exports are listed in [`public-api.json`](src/bundle/Resources/public/admin/public-api.json), and only those follow [Semantic Versioning](https://semver.org/). Do not import another file of the kit: the `internal` modules are the parts of the components (their logic, tested apart) and change without notice. `ids` is a bridge to the Ibexa design system: only `Button`, `Tag`, `TagType`, `Icon`, `AssetsProvider` and `AltRadiosListField` are promised (typed by the kit; what is behind them follows Ibexa), and the rest is for the components of the kit.
 
 ## Usage
 
@@ -238,6 +238,7 @@ New versions are announced as **GitHub releases**, with their notes taken from t
 ## Support, contributing and security
 
 - Questions and bug reports: [GitHub issues](https://github.com/MasiliaLabs/ibexa-admin-kit/issues)
+- Upgrading: see [UPGRADE.md](UPGRADE.md)
 - Pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md)
 - Security problems: please follow [SECURITY.md](SECURITY.md) and do not open a public issue
 

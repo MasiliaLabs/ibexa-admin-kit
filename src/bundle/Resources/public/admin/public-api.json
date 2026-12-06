@@ -1,5 +1,5 @@
 {
-  "_comment": "The public API of the kit: the modules a project may import as @masilia-admin-kit/<module>, and the names each exports. A name that is not here is not promised. Changing a list is a change of the API (a new name: minor; removing or renaming one: major). `bridge` modules follow the Ibexa design system and are used through the kit's components; `internal` ones are the parts of the components and may change in any release. admin/public-api.test.ts keeps this file and the sources in step.",
+  "_comment": "The public API of the kit: the modules a project may import as @masilia-admin-kit/<module>, and the names each exports. A name that is not here is not promised. Changing a list is a change of the API (a new name: minor; removing or renaming one: major). A `bridge` module is a gateway to the Ibexa design system: only the names listed are promised (typed by the kit; what is behind them follows Ibexa), the others are for the components of the kit. `internal` modules are the parts of the components and may change in any release. admin/public-api.test.ts keeps this file and the sources in step.",
   "public": {
     "AdminProviders": [
       "AdminProviders",
@@ -264,9 +264,16 @@
       "useDebounced"
     ]
   },
-  "bridge": [
-    "ids"
-  ],
+  "bridge": {
+    "ids": [
+      "AltRadiosListField",
+      "AssetsProvider",
+      "Button",
+      "Icon",
+      "Tag",
+      "TagType"
+    ]
+  },
   "internal": [
     "alerts",
     "anchor",

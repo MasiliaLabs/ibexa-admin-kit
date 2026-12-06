@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 const manifest = JSON.parse(readFileSync(new URL('./public-api.json', import.meta.url), 'utf8')) as {
     public: Record<string, string[]>;
-    bridge: string[];
+    bridge: Record<string, string[]>;
     internal: string[];
 };
 
@@ -39,7 +39,7 @@ test('every module of the kit is declared public, bridge or internal, once', () 
         .filter((file) => /\.tsx?$/.test(file) && !file.endsWith('.test.ts') && !file.endsWith('.d.ts'))
         .map((file) => file.replace(/\.tsx?$/, ''))
         .sort();
-    const declared = [...Object.keys(manifest.public), ...manifest.bridge, ...manifest.internal];
+    const declared = [...Object.keys(manifest.public), ...Object.keys(manifest.bridge), ...manifest.internal];
 
     assert.deepEqual(declared.slice().sort(), modules, 'a new module must be put in public-api.json (public, bridge or internal)');
     assert.equal(new Set(declared).size, declared.length, 'a module is in one list only');
@@ -51,8 +51,15 @@ test('a public module exports exactly the names that the manifest promises', () 
     }
 });
 
+test('a bridge module still exports every name that the kit promises from it', () => {
+    for (const [module, names] of Object.entries(manifest.bridge)) {
+        const exported = exportsOf(source(module));
+        assert.deepEqual(names.filter((name) => !exported.includes(name)), [], `${module} no longer exports a promised name`);
+    }
+});
+
 test('the manifest lists its names in order, without repeats', () => {
-    for (const [module, names] of Object.entries(manifest.public)) {
+    for (const [module, names] of [...Object.entries(manifest.public), ...Object.entries(manifest.bridge)]) {
         assert.deepEqual(names, names.slice().sort(), `${module}: sorted`);
         assert.equal(new Set(names).size, names.length, `${module}: no repeats`);
     }
