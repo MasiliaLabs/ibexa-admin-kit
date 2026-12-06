@@ -1,0 +1,16 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "lib": ["ES2023", "DOM", "DOM.Iterable"],
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "jsx": "react",
+        "strict": true,
+        "noEmit": true,
+        "skipLibCheck": true,
+        "isolatedModules": true,
+        "types": []
+    },
+    "include": ["*.ts", "*.tsx", "types/*.d.ts", "shims/*.d.ts"],
+    "exclude": ["*.test.ts", "test-hooks"]
+}

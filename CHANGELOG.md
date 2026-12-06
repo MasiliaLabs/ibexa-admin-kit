@@ -7,6 +7,9 @@ All notable changes to `masilia/ibexa-admin-kit` are documented here. The format
 ### Added
 - The public API is declared: `public-api.json` lists the modules that may be imported and the names each exports (53 modules); the others are `bridge` (`ids`, which follows the Ibexa design system) or `internal` (the logic behind the components). A test fails when a public module exports something that is not in the file, or the other way round, or when a module is in no list.
 
+- The kit type-checks on its own (`tsc --noEmit`, strict, in the CI): `tsconfig.json` and `types/ibexa-modules.d.ts` (what Ibexa provides at build time) are in the admin folder.
+- A test (and a CI job that installs Ibexa's assets) fails when a name that `ids.ts` takes from the design system, or that `Pagination` takes from the admin's helpers, is no longer exported by Ibexa: those are read by cast, which TypeScript cannot check. `ibexa/admin-ui-assets` is a development requirement for it.
+
 ### Changed
 - The types of the props of the components (`DialogProps`, `DataTableProps<T>`, `TextFieldProps`… 38 modules) are exported, so a project can type what it passes or wraps. This only adds names: nothing changes for the code that exists.
 - `CONTRIBUTING.md` no longer says that all the TypeScript sources are internal: the public modules are promised, as the README says.
