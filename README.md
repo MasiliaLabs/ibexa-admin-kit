@@ -78,6 +78,10 @@ The Masilia recipes do the first steps for you. Add their endpoint once to the `
 
 Then `composer require masilia/ibexa-admin-kit` enables the bundle. What is left is yours: the Encore configuration, the TypeScript paths and the admin build (`php bin/console cache:clear`, `yarn ibexa-generate-tsconfig`, `php bin/console ibexa:encore:compile`). The manual steps above and below stay valid.
 
+### The public API
+
+The modules you may import (`@masilia-admin-kit/<module>`) and the names each exports are listed in [`public-api.json`](src/bundle/Resources/public/admin/public-api.json), and only those follow [Semantic Versioning](https://semver.org/). Do not import another file of the kit: the `internal` modules are the parts of the components (their logic, tested apart) and change without notice. `ids` is a bridge to the Ibexa design system: use the components of the kit rather than its types, which follow Ibexa.
+
 ## Usage
 
 Declare the entries of your admin page in the `ibexa` Encore configuration of your bundle (`Resources/encore/ibexa.config.js`), as any Ibexa bundle does, then import the components through the alias:

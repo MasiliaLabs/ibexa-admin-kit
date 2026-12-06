@@ -4,6 +4,12 @@ All notable changes to `masilia/ibexa-admin-kit` are documented here. The format
 
 ## [Unreleased]
 
+### Added
+- The public API is declared: `public-api.json` lists the modules that may be imported and the names each exports (53 modules); the others are `bridge` (`ids`, which follows the Ibexa design system) or `internal` (the logic behind the components). A test fails when a public module exports something that is not in the file, or the other way round, or when a module is in no list.
+
+### Changed
+- `CONTRIBUTING.md` no longer says that all the TypeScript sources are internal: the public modules are promised, as the README says.
+
 ## [0.2.4] - 2026-11-30
 
 ### Added

@@ -1,0 +1,239 @@
+{
+  "_comment": "The public API of the kit: the modules a project may import as @masilia-admin-kit/<module>, and the names each exports. A name that is not here is not promised. Changing a list is a change of the API (a new name: minor; removing or renaming one: major). `bridge` modules follow the Ibexa design system and are used through the kit's components; `internal` ones are the parts of the components and may change in any release. admin/public-api.test.ts keeps this file and the sources in step.",
+  "public": {
+    "AdminProviders": [
+      "AdminProviders"
+    ],
+    "Alert": [
+      "Alert"
+    ],
+    "AnchorNavigation": [
+      "AnchorNavigation",
+      "AnchorSection",
+      "AnchorSectionDef"
+    ],
+    "CapsTag": [
+      "CapsTag"
+    ],
+    "Checkbox": [
+      "CheckboxChoice",
+      "CheckboxField",
+      "CheckboxGroup"
+    ],
+    "ColorField": [
+      "ColorField"
+    ],
+    "ConfirmDialog": [
+      "ConfirmDialog"
+    ],
+    "ContextMenu": [
+      "ContextButton",
+      "ContextSlot"
+    ],
+    "DateTimeField": [
+      "DateTimeField"
+    ],
+    "Details": [
+      "Details",
+      "DetailsItem"
+    ],
+    "Dialog": [
+      "Dialog"
+    ],
+    "Dropdown": [
+      "DropdownField",
+      "MultiDropdownField"
+    ],
+    "ExternalLink": [
+      "ExternalLink"
+    ],
+    "Field": [
+      "FieldFrame",
+      "InlineInput",
+      "TextAreaField",
+      "TextField",
+      "describedBy"
+    ],
+    "FilterCard": [
+      "FilterButton",
+      "FilterCard",
+      "FilterSelect"
+    ],
+    "FormError": [
+      "FormError",
+      "FormErrorRow"
+    ],
+    "IconButton": [
+      "IconButton"
+    ],
+    "IconSvg": [
+      "IconSize",
+      "IconSvg"
+    ],
+    "InfoTip": [
+      "InfoTip"
+    ],
+    "Layout": [
+      "FormStack",
+      "Inline",
+      "Muted",
+      "Toolbar",
+      "ToolbarEnd"
+    ],
+    "LinkButton": [
+      "LinkButton"
+    ],
+    "MoreMenu": [
+      "MoreMenu"
+    ],
+    "Notice": [
+      "Notice"
+    ],
+    "OrderedChoice": [
+      "OrderedChoice"
+    ],
+    "Pagination": [
+      "Pagination"
+    ],
+    "Popover": [
+      "Popover"
+    ],
+    "PopupMenu": [
+      "PopupMenu",
+      "PopupMenuContext",
+      "PopupMenuItem"
+    ],
+    "RadioGroup": [
+      "RadioGroupField",
+      "RadioOption"
+    ],
+    "SearchInput": [
+      "SearchInput"
+    ],
+    "Section": [
+      "Section"
+    ],
+    "Segmented": [
+      "SegmentedField",
+      "SegmentedOption"
+    ],
+    "Spinner": [
+      "Spinner"
+    ],
+    "SplitButton": [
+      "SplitButton"
+    ],
+    "StatTile": [
+      "StatTile"
+    ],
+    "StatusTag": [
+      "StatusTag"
+    ],
+    "Table": [
+      "Column",
+      "DataTable",
+      "TableHeader",
+      "TableSelection",
+      "TableSort"
+    ],
+    "Tabs": [
+      "TabItem",
+      "Tabs"
+    ],
+    "TaggifyField": [
+      "TaggifyField"
+    ],
+    "Toggle": [
+      "ToggleField"
+    ],
+    "UdwPicker": [
+      "PickedView",
+      "UdwPicker"
+    ],
+    "adapters": [
+      "DropdownItem",
+      "EMPTY_ID",
+      "Option",
+      "TagKind",
+      "fromId",
+      "tagKind",
+      "toId",
+      "toItems"
+    ],
+    "admin": [
+      "adminHeaders",
+      "csrfHeaders",
+      "csrfToken",
+      "route"
+    ],
+    "buttons": [
+      "ButtonSize",
+      "ButtonVariant",
+      "buttonClassName"
+    ],
+    "color": [
+      "parseHex"
+    ],
+    "files": [
+      "downloadFile"
+    ],
+    "http": [
+      "ApiResult",
+      "Fetcher",
+      "FieldProblem",
+      "messageFor",
+      "messageFromBody",
+      "problemsFor",
+      "problemsFromBody",
+      "request",
+      "warningFor"
+    ],
+    "i18n": [
+      "Translate",
+      "createTranslator"
+    ],
+    "icons": [
+      "iconPath"
+    ],
+    "language": [
+      "languageLabel"
+    ],
+    "notify": [
+      "NoticeKind",
+      "notify"
+    ],
+    "testing": [
+      "Call",
+      "fakeFetch"
+    ],
+    "udw": [
+      "OpenOptions",
+      "PickedLocation",
+      "UdwHost",
+      "UdwLocation",
+      "UdwRoot",
+      "openUdw",
+      "toPicked",
+      "udwHost"
+    ],
+    "useDebounced": [
+      "useDebounced"
+    ]
+  },
+  "bridge": [
+    "ids"
+  ],
+  "internal": [
+    "alerts",
+    "anchor",
+    "contextSlots",
+    "datetime",
+    "detailsContent",
+    "pages",
+    "selection",
+    "sort",
+    "tabsNav",
+    "taggify",
+    "useDismissable"
+  ]
+}
