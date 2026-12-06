@@ -4,6 +4,10 @@ All notable changes to `masilia/ibexa-admin-kit` are documented here. The format
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
+First stable version: identical to 1.0.0-rc.3. From now on the public API (the five entry points listed in [`public-api.json`](src/bundle/Resources/public/admin/public-api.json)) follows Semantic Versioning: a new name is a minor version, removing or renaming one is a major version, after a deprecation. Coming from 0.2 or from a release candidate, the import paths change (the names do not): see [UPGRADE.md](UPGRADE.md), and run `vendor/bin/masilia-check-kit-imports` (`masilia/ibexa-dev-tools` ^1.0) to find every import to move. The details of the work are in the entries of 1.0.0-rc.1, rc.2 and rc.3 below.
+
 ## [1.0.0-rc.3] - 2026-12-06
 
 Second release candidate of 1.0: the sources are laid out as a library and a project imports the kit from five entry points. **The import paths change** (the names do not): [UPGRADE.md](UPGRADE.md) has the table, and `vendor/bin/masilia-check-kit-imports` (`masilia/ibexa-dev-tools` 1.0) finds every import to move. Tried on the admin of a host with the nine packages that use the kit (the Encore build of the `ibexa` configuration compiles, the pages were checked in a browser).
@@ -141,7 +145,8 @@ First release: the React components of the Masilia admin pages in the design of 
 - Helpers: `http`, `i18n`, `notify`, `udw`, `adapters`, `useDebounced`.
 - The bundle that registers the `@masilia-admin-kit` alias in Ibexa's Encore configuration.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0-rc.3...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0-rc.3...1.0.0
 [1.0.0-rc.3]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0-rc.2...1.0.0-rc.3
 [1.0.0-rc.2]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0-rc.1...1.0.0-rc.2
 [1.0.0-rc.1]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.4...1.0.0-rc.1
