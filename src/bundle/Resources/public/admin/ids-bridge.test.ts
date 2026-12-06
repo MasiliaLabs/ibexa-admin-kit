@@ -9,7 +9,7 @@ import { test } from 'node:test';
  * is gone. This test reads the sources of Ibexa that the kit is built against and fails when a name that `ids.ts` or `Pagination.tsx`
  * takes from it is no longer exported there. It needs the vendor folder of an Ibexa project (`composer install` of the kit has it):
  * MASILIA_IBEXA_VENDOR names it; without it, the folders around this package are tried, and the test is skipped when none has Ibexa
- * (it never is in the CI, which sets the variable).
+ * (the `design-system` job of the CI sets the variable: it is the one that runs it; the `admin` job, which has no Ibexa, skips it).
  */
 
 const here = fileURLToPath(new URL('.', import.meta.url));
