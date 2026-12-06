@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\Bundle\IbexaAdminKit\Tests\Twig;
 
+use DOMDocument;
 use PHPUnit\Framework\TestCase;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
@@ -18,8 +19,8 @@ use Twig\TwigFunction;
  */
 final class PageTemplateTest extends TestCase
 {
-    /** The slots the React app draws in: ContextSlot (contextSlots.ts) looks for these ids */
-    private const SLOT_PREFIX = 'masilia-kit-context-';
+    /** The slots the React app draws in: ContextSlot (internal/contextSlots.ts) looks for these ids */
+    private const string SLOT_PREFIX = 'masilia-kit-context-';
 
     /** @param array<string, string> $sets the `{% set %}` lines of the page, by what they set */
     private function render(string $sets, string $body = ''): string
@@ -39,7 +40,7 @@ final class PageTemplateTest extends TestCase
             'page' => "{% extends '@ibexadesign/masilia_kit/page.html.twig' %}\n{$sets}\n{$body}",
         ]);
         $views = new FilesystemLoader();
-        $views->addPath(dirname(__DIR__, 2) . '/src/bundle/Resources/views/themes/admin', 'ibexadesign');
+        $views->addPath(dirname(__DIR__, 2).'/src/bundle/Resources/views/themes/admin', 'ibexadesign');
         $twig = new Environment(new ChainLoader([$stubs, $views]), ['strict_variables' => true]);
         // the filters and functions the admin provides: they show what they were asked
         // "Admin" is translated by the `messages` domain of the admin: the skeleton must ask for that domain, not for the one of the page
@@ -85,10 +86,10 @@ final class PageTemplateTest extends TestCase
     public function testTheRootCarriesItsDataEscapedOnceForAnAttribute(): void
     {
         $json = '{"root":"a \"quoted\" value"}';
-        $html = $this->render("{% set kit_title = 'x' %}{% set kit_root = { id: 'masilia-sites-root', data: { api: '/api/sites?a=1&b=2', udw: " . var_export($json, true) . " } } %}");
+        $html = $this->render("{% set kit_title = 'x' %}{% set kit_root = { id: 'masilia-sites-root', data: { api: '/api/sites?a=1&b=2', udw: ".var_export($json, true).' } } %}');
 
-        $document = new \DOMDocument();
-        $document->loadHTML('<!doctype html><meta charset="utf-8">' . $html, LIBXML_NOERROR);
+        $document = new DOMDocument();
+        $document->loadHTML('<!doctype html><meta charset="utf-8">'.$html, LIBXML_NOERROR);
         $root = $document->getElementById('masilia-sites-root');
         self::assertNotNull($root);
         // what a browser reads back is what the page gave: nothing lost, nothing escaped twice
@@ -137,8 +138,8 @@ final class PageTemplateTest extends TestCase
                 sprintf('the item of "%s" is an item of the context menu that the admin never moves to its "more" menu', $name),
             );
         }
-        preg_match_all('#<li id="(' . self::SLOT_PREFIX . '[a-z]+)"#', $html, $matches);
-        self::assertSame([self::SLOT_PREFIX . 'preview', self::SLOT_PREFIX . 'save', self::SLOT_PREFIX . 'publish'], $matches[1]);
+        preg_match_all('#<li id="('.self::SLOT_PREFIX.'[a-z]+)"#', $html, $matches);
+        self::assertSame([self::SLOT_PREFIX.'preview', self::SLOT_PREFIX.'save', self::SLOT_PREFIX.'publish'], $matches[1]);
     }
 
     public function testTheSlotsAreEmptyForTheCssThatHidesTheOnesTheAppLeavesEmpty(): void
