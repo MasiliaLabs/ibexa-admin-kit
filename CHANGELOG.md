@@ -4,6 +4,10 @@ All notable changes to `masilia/ibexa-admin-kit` are documented here. The format
 
 ## [Unreleased]
 
+## [1.0.0-rc.1] - 2026-12-06
+
+Release candidate of 1.0: the public API is declared ([`public-api.json`](src/bundle/Resources/public/admin/public-api.json)) and, from 1.0, it follows Semantic Versioning. Nothing that existed changes: the code of 0.2.4 keeps working if it only uses the public modules (see [UPGRADE.md](UPGRADE.md)). Projects that want it write `^1.0@rc` (or `^0.2 || ^1.0@rc` while they move).
+
 ### Added
 - The public API is declared: `public-api.json` lists the modules that may be imported and the names each exports (53 modules); the others are `bridge` (`ids`, the gateway to the Ibexa design system: only six names are promised) or `internal` (the logic behind the components). A test fails when a public module exports something that is not in the file, or the other way round, or when a module is in no list.
 - The kit type-checks on its own (`tsc --noEmit`, strict, in the CI): `tsconfig.json` and `types/ibexa-modules.d.ts` (what Ibexa provides at build time) are in the admin folder.
@@ -11,6 +15,7 @@ All notable changes to `masilia/ibexa-admin-kit` are documented here. The format
 - The types of the props of the components (`DialogProps`, `DataTableProps<T>`, `TextFieldProps`… 34 modules) are exported, so a project can type what it passes or wraps. This only adds names: nothing changes for the code that exists.
 
 ### Changed
+- The release workflow flags a version with a hyphen (`1.0.0-rc.1`) as a pre-release.
 - `CONTRIBUTING.md` says what a version number means from 1.0 (a new name is a minor version, never a patch; what a component draws is written in the changelog), and `UPGRADE.md` prepares the move from 0.2 to 1.0.
 - `CONTRIBUTING.md` no longer says that all the TypeScript sources are internal: the public modules are promised, as the README says.
 
@@ -118,7 +123,8 @@ First release: the React components of the Masilia admin pages in the design of 
 - Helpers: `http`, `i18n`, `notify`, `udw`, `adapters`, `useDebounced`.
 - The bundle that registers the `@masilia-admin-kit` alias in Ibexa's Encore configuration.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.4...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0-rc.1...HEAD
+[1.0.0-rc.1]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.4...1.0.0-rc.1
 [0.2.4]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.3...0.2.4
 [0.2.3]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.2...0.2.3
 [0.2.2]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.1...0.2.2
