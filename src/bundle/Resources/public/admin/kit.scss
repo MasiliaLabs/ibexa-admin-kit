@@ -71,9 +71,10 @@ $header-height: calculateRem(73px);
     to { opacity: 1; }
 }
 
-@keyframes masilia-kit-rise {
-    from { opacity: 0; transform: translateY(calculateRem(12px)); }
-    to { opacity: 1; transform: translateY(0); }
+// The centred dialog is placed by its transform: the animation must carry it, or the dialog is off to the bottom right until it ends.
+@keyframes masilia-kit-rise-centered {
+    from { opacity: 0; transform: translate(-50%, calc(-50% + #{calculateRem(12px)})); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
 }
 
 @keyframes masilia-kit-slide-in {
@@ -112,7 +113,7 @@ $header-height: calculateRem(73px);
         margin: 0;
         transform: translate(-50%, -50%);
         border-radius: $radius;
-        animation: masilia-kit-rise $transition;
+        animation: masilia-kit-rise-centered $transition;
     }
 
     // As the admin's own side panel (notifications): under the top bar, 516px wide, its footer lifted by a shadow.

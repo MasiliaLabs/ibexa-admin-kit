@@ -4,6 +4,9 @@ All notable changes to `masilia/ibexa-admin-kit` are documented here. The format
 
 ## [Unreleased]
 
+### Fixed
+- `Dialog` (`variant="center"`): while it appears, the dialog is no longer drawn off to the bottom right and then jumps to the centre. Its animation replaced the `transform` that centres it; it now carries it.
+
 ## [1.0.0-rc.1] - 2026-12-06
 
 Release candidate of 1.0: the public API is declared ([`public-api.json`](src/bundle/Resources/public/admin/public-api.json)) and, from 1.0, it follows Semantic Versioning. Nothing that existed changes: the code of 0.2.4 keeps working if it only uses the public modules (see [UPGRADE.md](UPGRADE.md)). Projects that want it write `^1.0@rc` (or `^0.2 || ^1.0@rc` while they move).
