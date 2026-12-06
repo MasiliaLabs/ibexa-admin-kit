@@ -27,12 +27,13 @@
     },
     "type": "ibexa-bundle",
     "require": {
-        "php": ">=8.3",
+        "php": "^8.3",
         "ibexa/admin-ui": "^5.0",
         "symfony/http-kernel": "^7.4"
     },
     "require-dev": {
         "ibexa/admin-ui-assets": "^5.0",
+        "masilia/ibexa-dev-tools": "^1.0",
         "phpunit/phpunit": "^11.5",
         "twig/twig": "^3.8"
     },
@@ -45,6 +46,9 @@
         "psr-4": {
             "Masilia\\Bundle\\IbexaAdminKit\\Tests\\": "tests/"
         }
+    },
+    "config": {
+        "sort-packages": true
     },
     "extra": {
         "branch-alias": {

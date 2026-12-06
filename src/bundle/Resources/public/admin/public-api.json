@@ -1,290 +1,309 @@
 {
-  "_comment": "The public API of the kit: the modules a project may import as @masilia-admin-kit/<module>, and the names each exports. A name that is not here is not promised. Changing a list is a change of the API (a new name: minor; removing or renaming one: major). A `bridge` module is a gateway to the Ibexa design system: only the names listed are promised (typed by the kit; what is behind them follows Ibexa), the others are for the components of the kit. `internal` modules are the parts of the components and may change in any release. admin/public-api.test.ts keeps this file and the sources in step.",
-  "public": {
-    "AdminProviders": [
-      "AdminProviders",
-      "AdminProvidersProps"
-    ],
-    "Alert": [
-      "Alert",
-      "AlertProps"
-    ],
-    "AnchorNavigation": [
-      "AnchorNavigation",
-      "AnchorNavigationProps",
-      "AnchorSection",
-      "AnchorSectionDef"
-    ],
-    "CapsTag": [
-      "CapsTag"
-    ],
-    "Checkbox": [
-      "CheckboxChoice",
-      "CheckboxField",
-      "CheckboxFieldProps",
-      "CheckboxGroup",
-      "CheckboxGroupProps"
-    ],
-    "ColorField": [
-      "ColorField",
-      "ColorFieldLabels",
-      "ColorFieldProps"
-    ],
-    "ConfirmDialog": [
-      "ConfirmDialog",
-      "ConfirmDialogProps"
-    ],
-    "ContextMenu": [
-      "ContextButton",
-      "ContextButtonProps",
-      "ContextSlot"
-    ],
-    "DateTimeField": [
-      "DateTimeField",
-      "DateTimeFieldProps"
-    ],
-    "Details": [
-      "Details",
-      "DetailsItem",
-      "DetailsProps"
-    ],
-    "Dialog": [
-      "Dialog",
-      "DialogProps"
-    ],
-    "Dropdown": [
-      "DropdownField",
-      "DropdownFieldProps",
-      "MultiDropdownField",
-      "MultiDropdownFieldProps"
-    ],
-    "ExternalLink": [
-      "ExternalLink"
-    ],
-    "Field": [
-      "FieldFrame",
-      "FieldFrameProps",
-      "InlineInput",
-      "InlineInputProps",
-      "TextAreaField",
-      "TextAreaFieldProps",
-      "TextField",
-      "TextFieldProps",
-      "describedBy"
-    ],
-    "FilterCard": [
-      "FilterButton",
-      "FilterButtonProps",
-      "FilterCard",
-      "FilterCardProps",
-      "FilterSelect",
-      "FilterSelectProps"
-    ],
-    "FormError": [
-      "FormError",
-      "FormErrorRow"
-    ],
-    "IconButton": [
-      "IconButton",
-      "IconButtonProps"
-    ],
-    "IconSvg": [
-      "IconSize",
-      "IconSvg"
-    ],
-    "InfoTip": [
-      "InfoTip",
-      "InfoTipProps"
-    ],
-    "Layout": [
-      "FormStack",
-      "Inline",
-      "Muted",
-      "Toolbar",
-      "ToolbarEnd"
-    ],
-    "LinkButton": [
-      "LinkButton",
-      "LinkButtonProps"
-    ],
-    "MoreMenu": [
-      "MoreMenu",
-      "MoreMenuProps"
-    ],
-    "Notice": [
-      "Notice",
-      "NoticeProps"
-    ],
-    "OrderedChoice": [
-      "OrderedChoice",
-      "OrderedChoiceProps"
-    ],
-    "Pagination": [
-      "Pagination",
-      "PaginationProps"
-    ],
-    "Popover": [
-      "Popover",
-      "PopoverProps"
-    ],
-    "PopupMenu": [
-      "PopupMenu",
-      "PopupMenuContext",
-      "PopupMenuItem",
-      "PopupMenuItemProps",
-      "PopupMenuProps"
-    ],
-    "RadioGroup": [
-      "RadioGroupField",
-      "RadioGroupFieldProps",
-      "RadioOption"
-    ],
-    "SearchInput": [
-      "SearchInput",
-      "SearchInputProps"
-    ],
-    "Section": [
-      "Section",
-      "SectionProps"
-    ],
-    "Segmented": [
-      "SegmentedField",
-      "SegmentedFieldProps",
-      "SegmentedOption"
-    ],
-    "Spinner": [
-      "Spinner"
-    ],
-    "SplitButton": [
-      "SplitButton",
-      "SplitButtonProps"
-    ],
-    "StatTile": [
-      "StatTile"
-    ],
-    "StatusTag": [
-      "StatusTag"
-    ],
-    "Table": [
-      "Column",
-      "DataTable",
-      "DataTableProps",
-      "TableHeader",
-      "TableHeaderProps",
-      "TableSelection",
-      "TableSort"
-    ],
-    "Tabs": [
-      "TabItem",
-      "Tabs",
-      "TabsProps"
-    ],
-    "TaggifyField": [
-      "TaggifyField",
-      "TaggifyFieldProps"
-    ],
-    "Toggle": [
-      "ToggleField",
-      "ToggleFieldProps"
-    ],
-    "UdwPicker": [
-      "PickedView",
-      "UdwPicker",
-      "UdwPickerProps"
-    ],
-    "adapters": [
-      "DropdownItem",
-      "EMPTY_ID",
-      "Option",
-      "TagKind",
-      "fromId",
-      "tagKind",
-      "toId",
-      "toItems"
-    ],
-    "admin": [
-      "adminHeaders",
-      "csrfHeaders",
-      "csrfToken",
-      "route"
-    ],
-    "buttons": [
-      "ButtonClassOptions",
-      "ButtonSize",
-      "ButtonVariant",
-      "buttonClassName"
-    ],
-    "color": [
-      "parseHex"
-    ],
-    "files": [
-      "downloadFile"
-    ],
-    "http": [
-      "ApiResult",
-      "Fetcher",
-      "FieldProblem",
-      "messageFor",
-      "messageFromBody",
-      "problemsFor",
-      "problemsFromBody",
-      "request",
-      "warningFor"
-    ],
-    "i18n": [
-      "AdminTranslator",
-      "Translate",
-      "createTranslator"
-    ],
-    "icons": [
-      "iconPath"
-    ],
-    "language": [
-      "languageLabel"
-    ],
-    "notify": [
-      "NoticeKind",
-      "notify"
-    ],
-    "testing": [
-      "Call",
-      "fakeFetch"
-    ],
-    "udw": [
-      "OpenOptions",
-      "PickedLocation",
-      "UdwHost",
-      "UdwLocation",
-      "UdwRoot",
-      "openUdw",
-      "toPicked",
-      "udwHost"
-    ],
-    "useDebounced": [
-      "useDebounced"
-    ]
-  },
-  "bridge": {
-    "ids": [
-      "AltRadiosListField",
-      "AssetsProvider",
-      "Button",
-      "Icon",
-      "Tag",
-      "TagType"
-    ]
+  "_comment": "The public API of the kit, by entry point: what a project may import, and the names each module exports. A name that is not here is not promised. Changing a list is a change of the API (a new name: minor; removing or renaming one: major). `@masilia-admin-kit` is the components and the hooks, `/lib` is what is not React (it loads in Node), `/testing` the test helpers, `/styles` the stylesheet. `/ids` is a bridge to the Ibexa design system: only the names listed are promised (typed by the kit; what is behind them follows Ibexa), the others are for the components of the kit. `internal` modules are the parts of the components and may change in any release. admin/public-api.test.ts keeps this file and the sources in step.",
+  "entryPoints": {
+    "@masilia-admin-kit": {
+      "source": "index.ts",
+      "modules": {
+        "components/AdminProviders": [
+          "AdminProviders",
+          "AdminProvidersProps"
+        ],
+        "components/Alert": [
+          "Alert",
+          "AlertProps"
+        ],
+        "components/AnchorNavigation": [
+          "AnchorNavigation",
+          "AnchorNavigationProps",
+          "AnchorSection",
+          "AnchorSectionDef"
+        ],
+        "components/CapsTag": [
+          "CapsTag"
+        ],
+        "components/Checkbox": [
+          "CheckboxChoice",
+          "CheckboxField",
+          "CheckboxFieldProps",
+          "CheckboxGroup",
+          "CheckboxGroupProps"
+        ],
+        "components/ColorField": [
+          "ColorField",
+          "ColorFieldLabels",
+          "ColorFieldProps"
+        ],
+        "components/ConfirmDialog": [
+          "ConfirmDialog",
+          "ConfirmDialogProps"
+        ],
+        "components/ContextMenu": [
+          "ContextButton",
+          "ContextButtonProps",
+          "ContextSlot"
+        ],
+        "components/DateTimeField": [
+          "DateTimeField",
+          "DateTimeFieldProps"
+        ],
+        "components/Details": [
+          "Details",
+          "DetailsItem",
+          "DetailsProps"
+        ],
+        "components/Dialog": [
+          "Dialog",
+          "DialogProps"
+        ],
+        "components/Dropdown": [
+          "DropdownField",
+          "DropdownFieldProps",
+          "MultiDropdownField",
+          "MultiDropdownFieldProps"
+        ],
+        "components/ExternalLink": [
+          "ExternalLink"
+        ],
+        "components/Field": [
+          "FieldFrame",
+          "FieldFrameProps",
+          "InlineInput",
+          "InlineInputProps",
+          "TextAreaField",
+          "TextAreaFieldProps",
+          "TextField",
+          "TextFieldProps",
+          "describedBy"
+        ],
+        "components/FilterCard": [
+          "FilterButton",
+          "FilterButtonProps",
+          "FilterCard",
+          "FilterCardProps",
+          "FilterSelect",
+          "FilterSelectProps"
+        ],
+        "components/FormError": [
+          "FormError",
+          "FormErrorRow"
+        ],
+        "components/IconButton": [
+          "IconButton",
+          "IconButtonProps"
+        ],
+        "components/IconSvg": [
+          "IconSize",
+          "IconSvg"
+        ],
+        "components/InfoTip": [
+          "InfoTip",
+          "InfoTipProps"
+        ],
+        "components/Layout": [
+          "FormStack",
+          "Inline",
+          "Muted",
+          "Toolbar",
+          "ToolbarEnd"
+        ],
+        "components/LinkButton": [
+          "LinkButton",
+          "LinkButtonProps"
+        ],
+        "components/MoreMenu": [
+          "MoreMenu",
+          "MoreMenuProps"
+        ],
+        "components/Notice": [
+          "Notice",
+          "NoticeProps"
+        ],
+        "components/OrderedChoice": [
+          "OrderedChoice",
+          "OrderedChoiceProps"
+        ],
+        "components/Pagination": [
+          "Pagination",
+          "PaginationProps"
+        ],
+        "components/Popover": [
+          "Popover",
+          "PopoverProps"
+        ],
+        "components/PopupMenu": [
+          "PopupMenu",
+          "PopupMenuContext",
+          "PopupMenuItem",
+          "PopupMenuItemProps",
+          "PopupMenuProps"
+        ],
+        "components/RadioGroup": [
+          "RadioGroupField",
+          "RadioGroupFieldProps",
+          "RadioOption"
+        ],
+        "components/SearchInput": [
+          "SearchInput",
+          "SearchInputProps"
+        ],
+        "components/Section": [
+          "Section",
+          "SectionProps"
+        ],
+        "components/Segmented": [
+          "SegmentedField",
+          "SegmentedFieldProps",
+          "SegmentedOption"
+        ],
+        "components/Spinner": [
+          "Spinner"
+        ],
+        "components/SplitButton": [
+          "SplitButton",
+          "SplitButtonProps"
+        ],
+        "components/StatTile": [
+          "StatTile"
+        ],
+        "components/StatusTag": [
+          "StatusTag"
+        ],
+        "components/Table": [
+          "Column",
+          "DataTable",
+          "DataTableProps",
+          "TableHeader",
+          "TableHeaderProps",
+          "TableSelection",
+          "TableSort"
+        ],
+        "components/Tabs": [
+          "TabItem",
+          "Tabs",
+          "TabsProps"
+        ],
+        "components/TaggifyField": [
+          "TaggifyField",
+          "TaggifyFieldProps"
+        ],
+        "components/Toggle": [
+          "ToggleField",
+          "ToggleFieldProps"
+        ],
+        "components/UdwPicker": [
+          "PickedView",
+          "UdwPicker",
+          "UdwPickerProps"
+        ],
+        "hooks/useDebounced": [
+          "useDebounced"
+        ]
+      }
+    },
+    "@masilia-admin-kit/lib": {
+      "source": "lib/index.ts",
+      "modules": {
+        "lib/adapters": [
+          "DropdownItem",
+          "EMPTY_ID",
+          "Option",
+          "TagKind",
+          "fromId",
+          "tagKind",
+          "toId",
+          "toItems"
+        ],
+        "lib/admin": [
+          "adminHeaders",
+          "csrfHeaders",
+          "csrfToken",
+          "route"
+        ],
+        "lib/buttons": [
+          "ButtonClassOptions",
+          "ButtonSize",
+          "ButtonVariant",
+          "buttonClassName"
+        ],
+        "lib/color": [
+          "parseHex"
+        ],
+        "lib/files": [
+          "downloadFile"
+        ],
+        "lib/http": [
+          "ApiResult",
+          "Fetcher",
+          "FieldProblem",
+          "messageFor",
+          "messageFromBody",
+          "problemsFor",
+          "problemsFromBody",
+          "request",
+          "warningFor"
+        ],
+        "lib/i18n": [
+          "AdminTranslator",
+          "Translate",
+          "createTranslator"
+        ],
+        "lib/icons": [
+          "iconPath"
+        ],
+        "lib/language": [
+          "languageLabel"
+        ],
+        "lib/notify": [
+          "NoticeKind",
+          "notify"
+        ],
+        "lib/udw": [
+          "OpenOptions",
+          "PickedLocation",
+          "UdwHost",
+          "UdwLocation",
+          "UdwRoot",
+          "openUdw",
+          "toPicked",
+          "udwHost"
+        ]
+      }
+    },
+    "@masilia-admin-kit/testing": {
+      "source": "testing/index.ts",
+      "modules": {
+        "testing/index": [
+          "Call",
+          "fakeFetch"
+        ]
+      }
+    },
+    "@masilia-admin-kit/ids": {
+      "source": "ids/index.ts",
+      "bridge": [
+        "AltRadiosListField",
+        "AssetsProvider",
+        "Button",
+        "Icon",
+        "Tag",
+        "TagType"
+      ]
+    },
+    "@masilia-admin-kit/styles": {
+      "source": "styles/_index.scss"
+    }
   },
   "internal": [
-    "alerts",
-    "anchor",
-    "contextSlots",
-    "datetime",
-    "detailsContent",
-    "pages",
-    "selection",
-    "sort",
-    "tabsNav",
-    "taggify",
-    "useDismissable"
+    "hooks/useDismissable",
+    "internal/alerts",
+    "internal/anchor",
+    "internal/contextSlots",
+    "internal/datetime",
+    "internal/detailsContent",
+    "internal/pages",
+    "internal/selection",
+    "internal/sort",
+    "internal/tabsNav",
+    "internal/taggify"
   ]
 }

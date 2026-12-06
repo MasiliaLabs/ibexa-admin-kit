@@ -8,22 +8,70 @@ permissions:
     contents: write
 
 jobs:
+    # The GitHub release (notes from the CHANGELOG, a version with a hyphen is a pre-release) and the comparison of the PHP with the previous version.
     release:
+        uses: MasiliaLabs/ibexa-dev-tools/.github/workflows/release.yml@1.0.2
+        with:
+            extensions: curl, dom, gd, intl, pdo_mysql, sodium, xsl
+
+    # What the kit promises is public-api.json: the names that each entry point exports. Compared with the previous version, a name that
+    # is gone stops the release when the version does not allow a break (a patch or a minor from 1.0 on), and a name that is new stops it
+    # in a patch (a new name is a minor version). A new major, a minor before 1.0 and a pre-release may do both.
+    api:
+        name: Public API compared with the previous version
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
-            # The notes of the release are the section of the CHANGELOG for this version.
-            - name: Release notes
+              with:
+                  fetch-depth: 0
+            - name: Compare public-api.json
               run: |
-                  awk -v v="$GITHUB_REF_NAME" 'index($0, "## [" v "]") == 1 { f = 1; next } /^## \[/ { f = 0 } f' CHANGELOG.md > notes.md
-                  test -s notes.md || echo "See CHANGELOG.md" > notes.md
-            # A version with a hyphen (1.0.0-rc.1) is a pre-release.
-            - name: Create the release
-              run: |
-                  flags=""
-                  case "$GITHUB_REF_NAME" in
-                      *-*) flags="--prerelease" ;;
-                  esac
-                  gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag $flags
-              env:
-                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  previous=$(git describe --tags --abbrev=0 "$GITHUB_REF_NAME^" 2>/dev/null || true)
+                  if [ -z "$previous" ]; then
+                      echo "There is no previous version to compare with."
+                      exit 0
+                  fi
+                  git show "$previous:src/bundle/Resources/public/admin/public-api.json" > /tmp/previous-api.json 2>/dev/null || {
+                      echo "::notice::$previous has no public-api.json (or an older layout): nothing to compare with."
+                      exit 0
+                  }
+                  python3 - "$GITHUB_REF_NAME" "$previous" <<'PY'
+                  import json, re, sys
+
+                  current, previous = sys.argv[1], sys.argv[2]
+
+                  def names(path):
+                      api = json.load(open(path))
+                      if 'entryPoints' not in api:
+                          return None
+                      found = set()
+                      for entry, definition in api['entryPoints'].items():
+                          for module_names in definition.get('modules', {}).values():
+                              found.update(f'{entry}: {name}' for name in module_names)
+                          found.update(f'{entry}: {name}' for name in definition.get('bridge', []))
+                      return found
+
+                  before = names('/tmp/previous-api.json')
+                  after = names('src/bundle/Resources/public/admin/public-api.json')
+                  if before is None:
+                      print(f'::notice::{previous} has the old layout of public-api.json: nothing to compare with.')
+                      sys.exit(0)
+
+                  def parts(version):
+                      match = re.match(r'(\d+)\.(\d+)\.(\d+)', version)
+                      return tuple(int(number) for number in match.groups())
+
+                  major, minor, patch = parts(current)
+                  previous_major, previous_minor, _ = parts(previous)
+                  pre_release = '-' in current
+                  may_break = pre_release or major > previous_major or (major == 0 and minor > previous_minor)
+                  may_add = may_break or minor > previous_minor
+
+                  removed, added = sorted(before - after), sorted(after - before)
+                  for name in removed:
+                      print(f'::{"notice" if may_break else "error"}::{name} is no longer exported ({previous} to {current})')
+                  for name in added:
+                      print(f'::{"notice" if may_add else "error"}::{name} is new ({previous} to {current}): a new name needs a minor version')
+                  print(f'{len(removed)} name(s) removed, {len(added)} added since {previous}.')
+                  sys.exit(0 if (not removed or may_break) and (not added or may_add) else 1)
+                  PY

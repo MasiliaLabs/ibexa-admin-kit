@@ -6,28 +6,10 @@ on:
     pull_request:
 
 jobs:
-    composer:
-        runs-on: ubuntu-latest
-        steps:
-            - uses: actions/checkout@v4
-            - uses: shivammathur/setup-php@v2
-              with:
-                  php-version: '8.4'
-                  coverage: none
-            - run: composer validate --strict
-
-    twig:
-        name: Page template
-        runs-on: ubuntu-latest
-        steps:
-            - uses: actions/checkout@v4
-            - uses: shivammathur/setup-php@v2
-              with:
-                  php-version: '8.4'
-                  extensions: curl, dom, gd, intl, pdo_mysql, sodium, xsl
-                  coverage: none
-            - run: composer install --no-interaction --prefer-dist --no-progress
-            - run: vendor/bin/phpunit
+    php:
+        uses: MasiliaLabs/ibexa-dev-tools/.github/workflows/php.yml@1.0.2
+        with:
+            extensions: curl, dom, gd, intl, pdo_mysql, sodium, xsl
 
     admin:
         name: Admin scripts
@@ -41,10 +23,10 @@ jobs:
               with:
                   node-version: '24'
             # The tests need no package: Node reads the TypeScript sources as they are.
-            - run: node --experimental-strip-types --import ./test-hooks/register.mjs --test *.test.ts
+            - run: node --experimental-strip-types --import ./test-hooks/register.mjs --test '**/*.test.ts'
 
     # The kit type-checks on its own: what Ibexa provides at build time (its aliases) is declared in types/ibexa-modules.d.ts, and the
-    # check stops there. React's types are installed for the check only (the kit has no package.json: a host builds it).
+    # check stops there. React's types are installed for the check only (a host builds the kit: nothing of it is installed from npm).
     types:
         name: Type check
         runs-on: ubuntu-latest
@@ -59,7 +41,7 @@ jobs:
             - run: npm install --no-save --no-package-lock typescript@~5.9 @types/react@^19 @types/react-dom@^19
             - run: npx tsc -p tsconfig.json
 
-    # ids.ts and Pagination.tsx read names of Ibexa's design system and of its admin helpers by cast, which TypeScript cannot check: this job
+    # ids/index.ts and components/Pagination.tsx read names of Ibexa's design system and of its admin helpers by cast, which TypeScript cannot check: this job
     # installs Ibexa's assets and fails when a name that the kit reads is no longer exported there.
     design-system:
         name: Ibexa design system names
@@ -77,5 +59,5 @@ jobs:
             - uses: actions/setup-node@v4
               with:
                   node-version: '24'
-            - run: node --experimental-strip-types --import ./src/bundle/Resources/public/admin/test-hooks/register.mjs --test src/bundle/Resources/public/admin/ids-bridge.test.ts
+            - run: node --experimental-strip-types --import ./src/bundle/Resources/public/admin/test-hooks/register.mjs --test src/bundle/Resources/public/admin/ids/ids-bridge.test.ts
 

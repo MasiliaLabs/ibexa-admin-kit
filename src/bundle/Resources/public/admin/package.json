@@ -1,0 +1,13 @@
+{
+    "name": "@masilia/admin-kit",
+    "private": true,
+    "description": "The sources of the components of masilia/ibexa-admin-kit. They are built by the Encore of the project (alias @masilia-admin-kit), never published to npm: this file only tells the bundler what it needs to know.",
+    "type": "module",
+    "sideEffects": [
+        "*.scss"
+    ],
+    "peerDependencies": {
+        "react": ">=18",
+        "react-dom": ">=18"
+    }
+}

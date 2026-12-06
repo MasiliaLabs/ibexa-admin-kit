@@ -80,7 +80,17 @@ Then `composer require masilia/ibexa-admin-kit` enables the bundle. What is left
 
 ### The public API
 
-The modules you may import (`@masilia-admin-kit/<module>`) and the names each exports are listed in [`public-api.json`](src/bundle/Resources/public/admin/public-api.json), and only those follow [Semantic Versioning](https://semver.org/). Do not import another file of the kit: the `internal` modules are the parts of the components (their logic, tested apart) and change without notice. `ids` is a bridge to the Ibexa design system: only `Button`, `Tag`, `TagType`, `Icon`, `AssetsProvider` and `AltRadiosListField` are promised (typed by the kit; what is behind them follows Ibexa), and the rest is for the components of the kit.
+Five entry points, and only these follow [Semantic Versioning](https://semver.org/); the names each exports are listed in [`public-api.json`](src/bundle/Resources/public/admin/public-api.json).
+
+| Import | What it is |
+| --- | --- |
+| `@masilia-admin-kit` | The components (`Table`, `Dialog`, `DropdownField`…) and the hooks (`useDebounced`), with the types of their props |
+| `@masilia-admin-kit/lib` | What is not React: `http`, `i18n`, `notify`, `admin`, `files`, `language`, `color`, `buttons`, `icons`, `adapters`, `udw`. It loads in Node, so a script and its test can use it |
+| `@masilia-admin-kit/testing` | Helpers for the tests (`fakeFetch`) |
+| `@masilia-admin-kit/ids` | A bridge to the Ibexa design system: only `Button`, `Tag`, `TagType`, `Icon`, `AssetsProvider` and `AltRadiosListField` are promised (typed by the kit; what is behind them follows Ibexa) |
+| `@use '@masilia-admin-kit/styles'` | The stylesheet of the components |
+
+Do not import another file of the kit (`@masilia-admin-kit/Table`, `@masilia-admin-kit/internal/sort`): the `internal` modules are the parts of the components and change without notice. `vendor/bin/masilia-check-kit-imports` (from [`masilia/ibexa-dev-tools`](https://github.com/MasiliaLabs/ibexa-dev-tools)) fails when a project does.
 
 ## Usage
 
@@ -88,9 +98,8 @@ Declare the entries of your admin page in the `ibexa` Encore configuration of yo
 
 ```tsx
 import React from 'react';
-import { DropdownField } from '@masilia-admin-kit/Dropdown';
-import { DataTable, TableHeader } from '@masilia-admin-kit/Table';
-import { notify } from '@masilia-admin-kit/notify';
+import { DataTable, DropdownField, TableHeader } from '@masilia-admin-kit';
+import { notify } from '@masilia-admin-kit/lib';
 
 export function Example({ rows }: { rows: Row[] }): React.ReactElement {
     return (
@@ -108,7 +117,7 @@ export function Example({ rows }: { rows: Row[] }): React.ReactElement {
 }
 ```
 
-Styles: `@use '@masilia-admin-kit/kit';` in the SCSS of your page.
+Styles: `@use '@masilia-admin-kit/styles';` in the SCSS of your page.
 
 Things to know:
 
@@ -145,7 +154,7 @@ A page of an admin bundle is a Twig template that draws the layout of the admin 
 The blocks `kit_before_root` and `kit_after_root` hold what a page needs next to the root. In the app, `ContextSlot` draws a button in the item of an action:
 
 ```tsx
-import { ContextButton, ContextSlot } from '@masilia-admin-kit/ContextMenu';
+import { ContextButton, ContextSlot } from '@masilia-admin-kit';
 
 <ContextSlot name="save"><ContextButton variant="primary" onClick={save}>Save</ContextButton></ContextSlot>
 ```
@@ -158,7 +167,7 @@ The logic that does not need a browser is tested with Node's built-in runner, wi
 
 ```bash
 cd src/bundle/Resources/public/admin
-node --experimental-strip-types --import ./test-hooks/register.mjs --test *.test.ts
+node --experimental-strip-types --import ./test-hooks/register.mjs --test '**/*.test.ts'
 ```
 
 The page template is tested with PHPUnit:

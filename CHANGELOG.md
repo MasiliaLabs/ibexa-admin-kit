@@ -4,6 +4,19 @@ All notable changes to `masilia/ibexa-admin-kit` are documented here. The format
 
 ## [Unreleased]
 
+## [1.0.0-rc.3] - 2026-12-06
+
+Second release candidate of 1.0: the sources are laid out as a library and a project imports the kit from five entry points. **The import paths change** (the names do not): [UPGRADE.md](UPGRADE.md) has the table, and `vendor/bin/masilia-check-kit-imports` (`masilia/ibexa-dev-tools` 1.0) finds every import to move. Tried on the admin of a host with the nine packages that use the kit (the Encore build of the `ibexa` configuration compiles, the pages were checked in a browser).
+
+### Changed
+- **Breaking:** the sources are laid out as a library, and a project imports the kit from **five entry points** instead of one file per module: `@masilia-admin-kit` (the components and the hooks), `@masilia-admin-kit/lib` (what is not React: `http`, `i18n`, `notify`, `admin`, `files`, `language`, `color`, `buttons`, `icons`, `adapters`, `udw`), `@masilia-admin-kit/ids`, `@masilia-admin-kit/testing` and, in SCSS, `@use '@masilia-admin-kit/styles'` (it was `/kit`). The names and what they do do not change; see [UPGRADE.md](UPGRADE.md) for the table of old and new paths. The files that were public modules (`@masilia-admin-kit/Table`…) and the internal ones are no longer importable.
+- `public-api.json` lists the names by entry point; its test checks that each barrel re-exports exactly its modules, that every file of the kit is declared, and that `/lib` loads in Node without React.
+- The kit uses the shared tooling of `masilia/ibexa-dev-tools` ^1.0: PHPStan (level 8, strict rules), PHP CS Fixer and Rector, and the CI of the PHP also runs on the lowest dependencies. `php` is `^8.3`.
+- The release workflow is the shared one of `masilia/ibexa-dev-tools`, and a job compares `public-api.json` with the previous version: a name that is gone stops the release when the version does not allow a break, and a new name stops it in a patch.
+
+### Added
+- `src/bundle/Resources/public/admin/package.json` (private, `sideEffects: ["*.scss"]`): the bundler can drop the components that a page does not use from the barrel.
+
 ## [1.0.0-rc.2] - 2026-12-06
 
 ### Fixed
@@ -128,7 +141,8 @@ First release: the React components of the Masilia admin pages in the design of 
 - Helpers: `http`, `i18n`, `notify`, `udw`, `adapters`, `useDebounced`.
 - The bundle that registers the `@masilia-admin-kit` alias in Ibexa's Encore configuration.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0-rc.2...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0-rc.3...HEAD
+[1.0.0-rc.3]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0-rc.2...1.0.0-rc.3
 [1.0.0-rc.2]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0-rc.1...1.0.0-rc.2
 [1.0.0-rc.1]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.4...1.0.0-rc.1
 [0.2.4]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/0.2.3...0.2.4
