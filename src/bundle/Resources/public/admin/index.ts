@@ -29,6 +29,7 @@ export * from './components/Pagination';
 export * from './components/Popover';
 export * from './components/PopupMenu';
 export * from './components/RadioGroup';
+export * from './components/RowControls';
 export * from './components/SearchInput';
 export * from './components/Section';
 export * from './components/Segmented';

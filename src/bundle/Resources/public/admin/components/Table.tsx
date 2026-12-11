@@ -1,7 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import type { ReactNode } from 'react';
 
 import { Notice } from './Notice';
+import { RowCheckbox } from './RowControls';
 import { selectionState, toggleAll, toggleOne } from '../internal/selection';
 import { ariaSort, nextSort, sortClass } from '../internal/sort';
 import type { SortState } from '../internal/sort';
@@ -81,18 +82,6 @@ export interface DataTableProps<T> {
     sort?: TableSort;
 }
 
-/** The checkbox of the admin's tables (the main one of the header carries its own "some" state). */
-function TableCheckbox({ checked, indeterminate = false, disabled, label, className = '', onChange }: { checked: boolean; indeterminate?: boolean; disabled?: boolean; label: string; className?: string; onChange: () => void }): React.ReactElement {
-    const input = useRef<HTMLInputElement>(null);
-    useEffect(() => {
-        if (input.current !== null) {
-            input.current.indeterminate = indeterminate;
-        }
-    });
-
-    return <input ref={input} type="checkbox" className={`ibexa-input ibexa-input--checkbox ${className}`.trim()} checked={checked} disabled={disabled} aria-label={label} onChange={onChange} />;
-}
-
 /**
  * The admin's table: rows alternate in colour, the head is quiet, and an empty table shows its picture and says why. With `selection` the
  * rows can be chosen, with `sort` the sortable headers can be clicked.
@@ -114,7 +103,7 @@ export function DataTable<T>({ columns, rows, rowKey, empty, label, selection, s
                         {selection !== undefined ? (
                             <th className="ibexa-table__header-cell ibexa-table__header-cell--checkbox" scope="col">
                                 <div className="ibexa-table__header-cell-checkbox-wrapper">
-                                    <TableCheckbox
+                                    <RowCheckbox
                                         className="ibexa-table__header-cell-checkbox ibexa-table__header-cell-checkbox--custom-init"
                                         checked={state === 'all'}
                                         indeterminate={state === 'some'}
@@ -169,7 +158,7 @@ export function DataTable<T>({ columns, rows, rowKey, empty, label, selection, s
                             <tr className={`ibexa-table__row${chosen ? ' ibexa-table__row--selected' : ''}`} key={key}>
                                 {selection !== undefined ? (
                                     <td className="ibexa-table__cell ibexa-table__cell--has-checkbox">
-                                        <TableCheckbox checked={chosen} disabled={selection.disabled?.(row) === true} label={selection.rowLabel(row)} onChange={() => selection.onChange(toggleOne(selection.selected, key))} />
+                                        <RowCheckbox checked={chosen} disabled={selection.disabled?.(row) === true} label={selection.rowLabel(row)} onChange={() => selection.onChange(toggleOne(selection.selected, key))} />
                                     </td>
                                 ) : null}
                                 {columns.map((column, index) => (
