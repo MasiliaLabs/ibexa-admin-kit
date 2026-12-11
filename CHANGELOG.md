@@ -4,8 +4,13 @@ All notable changes to `masilia/ibexa-admin-kit` are documented here. The format
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
 ### Added
 - `RowCheckbox` and `RowRadio`: the checkbox and the radio button of a row of a list or a tree, in the admin's markup and with no visible label (`label` names them for assistive technology). `RowCheckbox` also takes `indeterminate`. `DataTable` uses `RowCheckbox` for its own selection boxes.
+
+### Changed
+- CI and release use the shared workflows of `masilia/ibexa-dev-tools` 1.0.5, and the job that installs Ibexa's assets ignores the eight advisories of `api-platform/core` 4.1 (pinned by `ibexa/rest`) like the shared ones do.
 
 ## [1.0.0] - 2026-12-06
 
@@ -148,7 +153,8 @@ First release: the React components of the Masilia admin pages in the design of 
 - Helpers: `http`, `i18n`, `notify`, `udw`, `adapters`, `useDebounced`.
 - The bundle that registers the `@masilia-admin-kit` alias in Ibexa's Encore configuration.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0-rc.3...1.0.0
 [1.0.0-rc.3]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0-rc.2...1.0.0-rc.3
 [1.0.0-rc.2]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0-rc.1...1.0.0-rc.2
