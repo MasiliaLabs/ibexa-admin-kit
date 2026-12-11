@@ -10,7 +10,7 @@ All notable changes to `masilia/ibexa-admin-kit` are documented here. The format
 - `RowCheckbox` and `RowRadio`: the checkbox and the radio button of a row of a list or a tree, in the admin's markup and with no visible label (`label` names them for assistive technology). `RowCheckbox` also takes `indeterminate`. `DataTable` uses `RowCheckbox` for its own selection boxes.
 
 ### Changed
-- CI and release use the shared workflows of `masilia/ibexa-dev-tools` 1.0.5, and the job that installs Ibexa's assets ignores the eight advisories of `api-platform/core` 4.1 (pinned by `ibexa/rest`) like the shared ones do.
+- CI and release use the shared workflows of `masilia/ibexa-dev-tools` 1.0.6, and the job that installs Ibexa's assets ignores the ten advisories of `api-platform/core` 4.1 (pinned by `ibexa/rest`) like the shared ones do.
 
 ## [1.0.0] - 2026-12-06
 
