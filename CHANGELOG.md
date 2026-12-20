@@ -4,6 +4,11 @@ All notable changes to `masilia/ibexa-admin-kit` are documented here. The format
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-20
+
+### Added
+- `FileField`: a file to upload, drawn as the admin draws its file fields (the dashed drop area of the binary file and image fields, a secondary "Upload file" button, the name and size of the chosen file and a button to remove it). Drag and drop or pick; a file that does not fit `accept` (extensions, types or families) or `maxSize` is not taken and `onReject(file, 'type' | 'size')` tells the page why. Its texts are given by the page.
+
 ## [1.1.0] - 2026-12-11
 
 ### Added
@@ -153,7 +158,8 @@ First release: the React components of the Masilia admin pages in the design of 
 - Helpers: `http`, `i18n`, `notify`, `udw`, `adapters`, `useDebounced`.
 - The bundle that registers the `@masilia-admin-kit` alias in Ibexa's Encore configuration.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.1.0...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.2.0...HEAD
+[1.2.0]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.1.0...1.2.0
 [1.1.0]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0-rc.3...1.0.0
 [1.0.0-rc.3]: https://github.com/MasiliaLabs/ibexa-admin-kit/compare/1.0.0-rc.2...1.0.0-rc.3

@@ -75,6 +75,11 @@
           "TextFieldProps",
           "describedBy"
         ],
+        "components/FileField": [
+          "FileField",
+          "FileFieldProps",
+          "FileRejection"
+        ],
         "components/FilterCard": [
           "FilterButton",
           "FilterButtonProps",
@@ -306,6 +311,7 @@
     "internal/contextSlots",
     "internal/datetime",
     "internal/detailsContent",
+    "internal/fileField",
     "internal/pages",
     "internal/selection",
     "internal/sort",
