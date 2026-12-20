@@ -15,6 +15,7 @@ export * from './components/Dialog';
 export * from './components/Dropdown';
 export * from './components/ExternalLink';
 export * from './components/Field';
+export * from './components/FileField';
 export * from './components/FilterCard';
 export * from './components/FormError';
 export * from './components/IconButton';
